@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import logo from "@/assets/logo-revolution.png";
 
@@ -16,9 +17,9 @@ export function Navbar() {
     <header className="fixed top-0 inset-x-0 z-50">
       <div className="mx-auto mt-4 max-w-6xl px-4">
         <div className="glass rounded-2xl flex items-center justify-between px-5 py-3">
-          <a href="#top" className="flex items-center gap-2 font-display font-extrabold tracking-tight">
+          <Link to="/" className="flex items-center gap-2 font-display font-extrabold tracking-tight">
             <img src={logo} alt="Revolution SEO" className="h-9 w-9 object-contain" />
-          </a>
+          </Link>
           <nav className="hidden md:flex items-center gap-7 text-sm text-muted-foreground">
             {links.map((l) => (
               <a key={l.href} href={l.href} className="hover:text-foreground transition-colors">{l.label}</a>
