@@ -17,8 +17,12 @@ export function Navbar() {
     <header className="fixed top-0 inset-x-0 z-50">
       <div className="mx-auto mt-4 max-w-6xl px-4">
         <div className="glass rounded-2xl flex items-center justify-between px-5 py-3">
-          <Link to="/" className="flex items-center">
+          <Link to="/" className="flex items-center gap-2">
             <img src={logo} alt="Revolution SEO" className="h-10 w-auto object-contain" />
+            <div className="flex flex-col leading-none">
+              <span className="font-display font-extrabold tracking-tight text-base">REVOLUTION</span>
+              <span className="text-[9px] uppercase tracking-[0.18em] text-muted-foreground mt-0.5">Agência de SEO</span>
+            </div>
           </Link>
           <nav className="hidden md:flex items-center gap-7 text-sm text-muted-foreground">
             {links.map((l) => (
