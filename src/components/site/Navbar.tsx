@@ -21,7 +21,7 @@ export function Navbar() {
             <img src={logo} alt="Revolution SEO" className="h-10 w-auto object-contain" />
             <div className="flex flex-col leading-none">
               <span className="font-display font-extrabold tracking-tight text-base">REVOLUTION</span>
-              <span className="text-[9px] uppercase tracking-[0.18em] text-muted-foreground mt-0.5">Agência de SEO</span>
+              <span className="text-[7px] uppercase tracking-[0.15em] text-muted-foreground mt-0.5">Agência de SEO</span>
             </div>
           </Link>
           <nav className="hidden md:flex items-center gap-7 text-sm text-muted-foreground">
