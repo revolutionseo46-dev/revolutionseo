@@ -10,33 +10,90 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as SolucoesSitesEstruturadosRouteImport } from './routes/solucoes.sites-estruturados'
+import { Route as SolucoesSeoLocalRouteImport } from './routes/solucoes.seo-local'
+import { Route as SolucoesSeoEcommerceRouteImport } from './routes/solucoes.seo-ecommerce'
+import { Route as SolucoesGoogleMapsRouteImport } from './routes/solucoes.google-maps'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SolucoesSitesEstruturadosRoute =
+  SolucoesSitesEstruturadosRouteImport.update({
+    id: '/solucoes/sites-estruturados',
+    path: '/solucoes/sites-estruturados',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const SolucoesSeoLocalRoute = SolucoesSeoLocalRouteImport.update({
+  id: '/solucoes/seo-local',
+  path: '/solucoes/seo-local',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SolucoesSeoEcommerceRoute = SolucoesSeoEcommerceRouteImport.update({
+  id: '/solucoes/seo-ecommerce',
+  path: '/solucoes/seo-ecommerce',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SolucoesGoogleMapsRoute = SolucoesGoogleMapsRouteImport.update({
+  id: '/solucoes/google-maps',
+  path: '/solucoes/google-maps',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/solucoes/google-maps': typeof SolucoesGoogleMapsRoute
+  '/solucoes/seo-ecommerce': typeof SolucoesSeoEcommerceRoute
+  '/solucoes/seo-local': typeof SolucoesSeoLocalRoute
+  '/solucoes/sites-estruturados': typeof SolucoesSitesEstruturadosRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/solucoes/google-maps': typeof SolucoesGoogleMapsRoute
+  '/solucoes/seo-ecommerce': typeof SolucoesSeoEcommerceRoute
+  '/solucoes/seo-local': typeof SolucoesSeoLocalRoute
+  '/solucoes/sites-estruturados': typeof SolucoesSitesEstruturadosRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/solucoes/google-maps': typeof SolucoesGoogleMapsRoute
+  '/solucoes/seo-ecommerce': typeof SolucoesSeoEcommerceRoute
+  '/solucoes/seo-local': typeof SolucoesSeoLocalRoute
+  '/solucoes/sites-estruturados': typeof SolucoesSitesEstruturadosRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/solucoes/google-maps'
+    | '/solucoes/seo-ecommerce'
+    | '/solucoes/seo-local'
+    | '/solucoes/sites-estruturados'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/solucoes/google-maps'
+    | '/solucoes/seo-ecommerce'
+    | '/solucoes/seo-local'
+    | '/solucoes/sites-estruturados'
+  id:
+    | '__root__'
+    | '/'
+    | '/solucoes/google-maps'
+    | '/solucoes/seo-ecommerce'
+    | '/solucoes/seo-local'
+    | '/solucoes/sites-estruturados'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  SolucoesGoogleMapsRoute: typeof SolucoesGoogleMapsRoute
+  SolucoesSeoEcommerceRoute: typeof SolucoesSeoEcommerceRoute
+  SolucoesSeoLocalRoute: typeof SolucoesSeoLocalRoute
+  SolucoesSitesEstruturadosRoute: typeof SolucoesSitesEstruturadosRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +105,43 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/solucoes/sites-estruturados': {
+      id: '/solucoes/sites-estruturados'
+      path: '/solucoes/sites-estruturados'
+      fullPath: '/solucoes/sites-estruturados'
+      preLoaderRoute: typeof SolucoesSitesEstruturadosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/solucoes/seo-local': {
+      id: '/solucoes/seo-local'
+      path: '/solucoes/seo-local'
+      fullPath: '/solucoes/seo-local'
+      preLoaderRoute: typeof SolucoesSeoLocalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/solucoes/seo-ecommerce': {
+      id: '/solucoes/seo-ecommerce'
+      path: '/solucoes/seo-ecommerce'
+      fullPath: '/solucoes/seo-ecommerce'
+      preLoaderRoute: typeof SolucoesSeoEcommerceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/solucoes/google-maps': {
+      id: '/solucoes/google-maps'
+      path: '/solucoes/google-maps'
+      fullPath: '/solucoes/google-maps'
+      preLoaderRoute: typeof SolucoesGoogleMapsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  SolucoesGoogleMapsRoute: SolucoesGoogleMapsRoute,
+  SolucoesSeoEcommerceRoute: SolucoesSeoEcommerceRoute,
+  SolucoesSeoLocalRoute: SolucoesSeoLocalRoute,
+  SolucoesSitesEstruturadosRoute: SolucoesSitesEstruturadosRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
