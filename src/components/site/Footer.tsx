@@ -1,4 +1,5 @@
-import { Instagram, Mail, MapPin, Zap } from "lucide-react";
+import { Instagram, Mail, MapPin } from "lucide-react";
+import logo from "@/assets/logo-revolution.png";
 
 function TikTokIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
@@ -14,9 +15,7 @@ export function Footer() {
       <div className="mx-auto max-w-6xl px-4 grid gap-10 md:grid-cols-4">
         <div className="md:col-span-2">
           <a href="#top" className="flex items-center gap-2 font-display font-extrabold">
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-brand text-white">
-              <Zap className="h-4 w-4" />
-            </span>
+            <img src={logo} alt="Revolution SEO" className="h-9 w-9 object-contain" />
             REVOLUTION<span className="text-brand">SEO</span>
           </a>
           <p className="mt-4 max-w-sm text-sm text-muted-foreground">
