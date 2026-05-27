@@ -14,8 +14,12 @@ export function Footer() {
     <footer className="border-t border-border/60 bg-black/40 pt-16 pb-10">
       <div className="mx-auto max-w-6xl px-4 grid gap-10 md:grid-cols-4">
         <div className="md:col-span-2">
-          <a href="#top" className="flex items-center">
-            <img src={logo} alt="Revolution SEO" className="h-12 w-auto object-contain" />
+          <a href="#top" className="flex items-center gap-2">
+            <img src={logo} alt="Revolution SEO" className="h-11 w-auto object-contain" />
+            <div className="flex flex-col leading-none">
+              <span className="font-display font-extrabold tracking-tight text-lg">REVOLUTION</span>
+              <span className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground mt-0.5">Agência de SEO</span>
+            </div>
           </a>
           <p className="mt-4 max-w-sm text-sm text-muted-foreground">
             Estratégia de SEO e GEO focada em ROI. Colocamos sua marca no topo do Google e na
