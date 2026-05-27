@@ -26,7 +26,7 @@ export function Methodology() {
           {pillars.map(({ n, icon: Icon, title, desc }, i) => (
             <div
               key={n}
-              className={`glass glass-hover rounded-3xl p-7 ${i === 3 ? "md:col-start-1" : ""}`}
+              className="glass glass-hover rounded-3xl p-7"
             >
               <div className="flex items-center justify-between">
                 <span className="font-display text-5xl font-extrabold text-brand/40">{n}</span>
