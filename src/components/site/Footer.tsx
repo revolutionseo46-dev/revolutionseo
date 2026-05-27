@@ -14,9 +14,8 @@ export function Footer() {
     <footer className="border-t border-border/60 bg-black/40 pt-16 pb-10">
       <div className="mx-auto max-w-6xl px-4 grid gap-10 md:grid-cols-4">
         <div className="md:col-span-2">
-          <a href="#top" className="flex items-center gap-2 font-display font-extrabold">
-            <img src={logo} alt="Revolution SEO" className="h-9 w-9 object-contain" />
-            REVOLUTION<span className="text-brand">SEO</span>
+          <a href="#top" className="flex items-center">
+            <img src={logo} alt="Revolution SEO" className="h-12 w-auto object-contain" />
           </a>
           <p className="mt-4 max-w-sm text-sm text-muted-foreground">
             Estratégia de SEO e GEO focada em ROI. Colocamos sua marca no topo do Google e na
