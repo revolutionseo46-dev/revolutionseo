@@ -18,7 +18,7 @@ export function Footer() {
             <img src={logo} alt="Revolution SEO" className="h-11 w-auto object-contain" />
             <div className="flex flex-col leading-none">
               <span className="font-display font-extrabold tracking-tight text-lg">REVOLUTION</span>
-              <span className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground mt-0.5">Agência de SEO</span>
+              <span className="text-[8px] uppercase tracking-[0.15em] text-muted-foreground mt-0.5">Agência de SEO</span>
             </div>
           </a>
           <p className="mt-4 max-w-sm text-sm text-muted-foreground">
