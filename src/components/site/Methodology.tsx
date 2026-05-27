@@ -1,4 +1,4 @@
-import { Gauge, FileText, Link2, MousePointerClick, Globe2 } from "lucide-react";
+import { Gauge, FileText, Link2, MousePointerClick, Globe2, Newspaper } from "lucide-react";
 
 const pillars = [
   { n: "01", icon: Gauge, title: "Estrutura Técnico-Estrutural", desc: "Core Web Vitals, performance e crawlability impecáveis." },
@@ -6,6 +6,7 @@ const pillars = [
   { n: "03", icon: Link2, title: "Autoridade Digital", desc: "Link Building white-hat e PR digital para crescer o domínio." },
   { n: "04", icon: MousePointerClick, title: "Usabilidade & UX", desc: "Experiência fluida que converte ranqueamento em receita." },
   { n: "05", icon: Globe2, title: "Geolocalização", desc: "Domínio local e regional com SEO geo-segmentado." },
+  { n: "06", icon: Newspaper, title: "Conteúdos de Link Building", desc: "Conteúdos publicados em portais de alta autoridade para aumentar a relevância do domínio." },
 ];
 
 export function Methodology() {
