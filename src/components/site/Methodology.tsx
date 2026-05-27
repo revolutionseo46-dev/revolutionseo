@@ -16,7 +16,7 @@ export function Methodology() {
         <div className="text-center max-w-2xl mx-auto">
           <span className="text-xs uppercase tracking-[0.25em] text-brand font-semibold">Metodologia</span>
           <h2 className="mt-3 font-display text-3xl font-extrabold sm:text-5xl">
-            Os 5 pilares da <span className="text-brand">Revolução</span>.
+            Os 6 pilares da <span className="text-brand">Revolução</span>.
           </h2>
           <p className="mt-4 text-muted-foreground">
             Um sistema completo, validado em centenas de projetos, para transformar SEO em previsibilidade de receita.
