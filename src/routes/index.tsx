@@ -1,29 +1,40 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Navbar } from "@/components/site/Navbar";
+import { Hero } from "@/components/site/Hero";
+import { LogoCloud } from "@/components/site/LogoCloud";
+import { GeoSection } from "@/components/site/GeoSection";
+import { Solutions } from "@/components/site/Solutions";
+import { Methodology } from "@/components/site/Methodology";
+import { Results } from "@/components/site/Results";
+import { ContactForm } from "@/components/site/ContactForm";
+import { Footer } from "@/components/site/Footer";
+import { Toaster } from "@/components/ui/sonner";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Your App" },
-      { name: "description", content: "Replace this with a one-sentence description of your app." },
-      { property: "og:title", content: "Your App" },
-      { property: "og:description", content: "Replace this with a one-sentence description of your app." },
+      { title: "Revolution SEO — A revolução do tráfego orgânico" },
+      { name: "description", content: "Agência de SEO e GEO focada em ROI. Coloque sua empresa no topo do Google e na resposta das IAs (ChatGPT, Gemini, Claude)." },
+      { property: "og:title", content: "Revolution SEO — A revolução do tráfego orgânico" },
+      { property: "og:description", content: "Estratégia de SEO focada em ROI e faturamento previsível. SEO + GEO para Google e IAs generativas." },
     ],
   }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <main className="min-h-screen bg-background text-foreground">
+      <Navbar />
+      <Hero />
+      <LogoCloud />
+      <GeoSection />
+      <Solutions />
+      <Methodology />
+      <Results />
+      <ContactForm />
+      <Footer />
+      <Toaster theme="dark" position="top-center" />
+    </main>
   );
 }
