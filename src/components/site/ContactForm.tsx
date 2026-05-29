@@ -69,13 +69,13 @@ export function ContactForm() {
             </div>
             <div>
               <label className="text-xs font-medium text-muted-foreground">Faturamento anual</label>
-              <select name="revenue" defaultValue="" className={inputCls + " mt-1.5"}>
+              <select name="revenue" defaultValue="" className={inputCls + " mt-1.5 [&>option]:bg-background [&>option]:text-white"}>
                 <option value="" disabled>Selecione...</option>
+                <option>Até R$ 50 mil</option>
+                <option>Até R$ 100 mil</option>
+                <option>Até R$ 200 mil</option>
                 <option>Até R$ 500 mil</option>
-                <option>R$ 500 mil – R$ 2 milhões</option>
-                <option>R$ 2 mi – R$ 10 mi</option>
-                <option>R$ 10 mi – R$ 50 mi</option>
-                <option>Acima de R$ 50 mi</option>
+                <option>Até R$ 1 milhão</option>
               </select>
             </div>
             <div>
