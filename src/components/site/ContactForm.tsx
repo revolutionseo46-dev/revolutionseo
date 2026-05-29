@@ -80,7 +80,7 @@ export function ContactForm() {
             </div>
             <div>
               <label className="text-xs font-medium text-muted-foreground">Canal preferido</label>
-              <select name="channel" defaultValue="" className={inputCls + " mt-1.5"}>
+              <select name="channel" defaultValue="" className={inputCls + " mt-1.5 [&>option]:bg-background [&>option]:text-white"}>
                 <option value="" disabled>Selecione...</option>
                 <option>WhatsApp</option>
                 <option>E-mail</option>
