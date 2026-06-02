@@ -5,13 +5,13 @@ import { SolutionPage } from "@/components/site/SolutionPage";
 export const Route = createFileRoute("/solucoes/seo-ecommerce")({
   head: () => ({
     meta: [
-      { title: "SEO para E-commerce — Revolution SEO" },
+      { title: "SEO para E-commerce - Revolution SEO" },
       {
         name: "description",
         content:
           "Acelere o faturamento orgânico do seu e-commerce e reduza a dependência de Ads. Arquitetura, On-Page, Schema e SEO sazonal de alta performance.",
       },
-      { property: "og:title", content: "SEO para E-commerce — Revolution SEO" },
+      { property: "og:title", content: "SEO para E-commerce - Revolution SEO" },
       {
         property: "og:description",
         content:
@@ -33,7 +33,7 @@ function Page() {
           <span className="text-brand">quebre a dependência do CPC</span>.
         </>
       }
-      intro="Seu e-commerce não pode depender exclusivamente de anúncios pagos para sobreviver. Enquanto o leilão do Meta Ads e do Google Ads fica mais caro a cada minuto, o tráfego orgânico estruturado constrói um ativo digital previsível, duradouro e escalável. Mais de 80% das jornadas de compra começam com uma pesquisa detalhada — se sua loja não aparece nas primeiras posições para termos comerciais e transacionais, você está entregando os clientes mais qualificados para a concorrência. Na Revolution SEO, aplicamos engenharia de dados para mapear o funil de comportamento do seu consumidor, garantindo que suas páginas de produto sejam a resposta definitiva dos algoritmos."
+      intro="Seu e-commerce não pode depender exclusivamente de anúncios pagos para sobreviver. Enquanto o leilão do Meta Ads e do Google Ads fica mais caro a cada minuto, o tráfego orgânico estruturado constrói um ativo digital previsível, duradouro e escalável. Mais de 80% das jornadas de compra começam com uma pesquisa detalhada - se sua loja não aparece nas primeiras posições para termos comerciais e transacionais, você está entregando os clientes mais qualificados para a concorrência. Na Revolution SEO, aplicamos engenharia de dados para mapear o funil de comportamento do seu consumidor, garantindo que suas páginas de produto sejam a resposta definitiva dos algoritmos."
       modules={[
         {
           title: "Arquitetura de Informação e Linkagem Interna",
