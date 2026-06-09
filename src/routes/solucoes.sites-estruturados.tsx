@@ -5,13 +5,13 @@ import { SolutionPage } from "@/components/site/SolutionPage";
 export const Route = createFileRoute("/solucoes/sites-estruturados")({
   head: () => ({
     meta: [
-      { title: "Criação de Sites Estruturados - Revolution SEO" },
+      { title: "Criação de Sites Estruturados — Revolution SEO" },
       {
         name: "description",
         content:
           "Web design premium, código limpo e SEO técnico. Sites rápidos, responsivos e prontos para o topo do Google e das IAs.",
       },
-      { property: "og:title", content: "Criação de Sites Estruturados - Revolution SEO" },
+      { property: "og:title", content: "Criação de Sites Estruturados — Revolution SEO" },
       {
         property: "og:description",
         content:
@@ -33,7 +33,7 @@ function Page() {
           <span className="text-brand">código limpo, design impecável</span> e estrutura pronta para o topo.
         </>
       }
-      intro="Um site profissional moderno cumpre duas missões obrigatórias: encantar o usuário humano com uma experiência de navegação memorável e ser facilmente decifrado pelas inteligências artificiais - ChatGPT, Gemini, Perplexity - e pelo robô clássico do Google. Na Revolution SEO, não desenvolvemos apenas layouts: criamos ferramentas robustas de captação de negócios. Cada linha de código é revisada, cada elemento de design é testado e a performance é otimizada para passar nos testes de velocidade mais rigorosos do mercado."
+      intro="Um site profissional moderno cumpre duas missões obrigatórias: encantar o usuário humano com uma experiência de navegação memorável e ser facilmente decifrado pelas inteligências artificiais — ChatGPT, Gemini, Perplexity — e pelo robô clássico do Google. Na Revolution SEO, não desenvolvemos apenas layouts: criamos ferramentas robustas de captação de negócios. Cada linha de código é revisada, cada elemento de design é testado e a performance é otimizada para passar nos testes de velocidade mais rigorosos do mercado."
       modules={[
         {
           title: "Web Design Responsivo & UI/UX Avançado",
@@ -41,7 +41,7 @@ function Page() {
         },
         {
           title: "Otimização de Core Web Vitals",
-          body: "O Google pune sites lentos. Priorizamos LCP, FID e CLS com compactação de imagens em WebP/AVIF, minificação de CSS/JS, carregamento assíncrono e cache de servidor - velocidade extrema do primeiro paint ao último script.",
+          body: "O Google pune sites lentos. Priorizamos LCP, FID e CLS com compactação de imagens em WebP/AVIF, minificação de CSS/JS, carregamento assíncrono e cache de servidor — velocidade extrema do primeiro paint ao último script.",
         },
         {
           title: "Estruturação Semântica para IA e GEO",
@@ -49,7 +49,7 @@ function Page() {
         },
         {
           title: "Segurança, Indexação e Redirecionamentos",
-          body: "Protocolos rígidos de SSL (HTTPS), sitemaps XML dinâmicos, arquivos de instrução de rastreamento personalizados e blindagem contra erros 404 - garantindo transição fluida mesmo na reformulação de um site legado.",
+          body: "Protocolos rígidos de SSL (HTTPS), sitemaps XML dinâmicos, arquivos de instrução de rastreamento personalizados e blindagem contra erros 404 — garantindo transição fluida mesmo na reformulação de um site legado.",
         },
       ]}
     />

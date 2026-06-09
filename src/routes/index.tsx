@@ -13,9 +13,9 @@ import { Toaster } from "@/components/ui/sonner";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Revolution SEO - A revolução do tráfego orgânico" },
+      { title: "Revolution SEO — A revolução do tráfego orgânico" },
       { name: "description", content: "Agência de SEO e GEO focada em ROI. Coloque sua empresa no topo do Google e na resposta das IAs (ChatGPT, Gemini, Claude)." },
-      { property: "og:title", content: "Revolution SEO - A revolução do tráfego orgânico" },
+      { property: "og:title", content: "Revolution SEO — A revolução do tráfego orgânico" },
       { property: "og:description", content: "Estratégia de SEO focada em ROI e faturamento previsível. SEO + GEO para Google e IAs generativas." },
     ],
   }),

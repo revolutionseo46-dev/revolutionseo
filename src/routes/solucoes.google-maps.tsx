@@ -5,13 +5,13 @@ import { SolutionPage } from "@/components/site/SolutionPage";
 export const Route = createFileRoute("/solucoes/google-maps")({
   head: () => ({
     meta: [
-      { title: "Gestão de Google Meu Negócio & Maps - Revolution SEO" },
+      { title: "Gestão de Google Meu Negócio & Maps — Revolution SEO" },
       {
         name: "description",
         content:
           "Apareça no Pack Local do Google Maps, domine busca por proximidade e triplique seus contatos diários com gestão ativa de GMB.",
       },
-      { property: "og:title", content: "Gestão de Google Meu Negócio & Maps - Revolution SEO" },
+      { property: "og:title", content: "Gestão de Google Meu Negócio & Maps — Revolution SEO" },
       {
         property: "og:description",
         content:
@@ -48,7 +48,7 @@ function Page() {
         },
         {
           title: "Métricas de Negócio e Postagens Estratégicas",
-          body: "Perfil ativo com publicações semanais de ofertas, atualizações, fotos de bastidores e novidades. Monitoramos o painel de dados - ligações, rotas, palavras-chave de descoberta - para melhorias contínuas de posicionamento.",
+          body: "Perfil ativo com publicações semanais de ofertas, atualizações, fotos de bastidores e novidades. Monitoramos o painel de dados — ligações, rotas, palavras-chave de descoberta — para melhorias contínuas de posicionamento.",
         },
       ]}
     />
