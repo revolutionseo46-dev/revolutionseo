@@ -9,6 +9,7 @@ import {
 } from "@tanstack/react-router";
 
 import appCss from "../styles.css?url";
+import { NetworkBackground } from "@/components/site/NetworkBackground";
 
 function NotFoundComponent() {
   return (
