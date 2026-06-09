@@ -102,7 +102,7 @@
   * { border-color: var(--color-border); }
   html { scroll-behavior: smooth; background: #0a0a0b; }
   body {
-    background: #0a0a0b;
+    background: transparent;
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
