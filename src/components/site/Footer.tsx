@@ -1,4 +1,5 @@
 import { Instagram, Mail, MapPin } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 import logo from "@/assets/logo-revolution.png";
 
 function TikTokIcon(props: React.SVGProps<SVGSVGElement>) {
