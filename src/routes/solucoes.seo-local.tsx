@@ -17,7 +17,10 @@ export const Route = createFileRoute("/solucoes/seo-local")({
         content:
           "Capture demanda regional com páginas únicas, CRO em tempo real e clusters de conteúdo local.",
       },
+      { property: "og:url", content: "https://revolutionseo.com.br/solucoes/seo-local" },
+      { property: "og:type", content: "website" },
     ],
+    links: [{ rel: "canonical", href: "https://revolutionseo.com.br/solucoes/seo-local" }],
   }),
   component: Page,
 });

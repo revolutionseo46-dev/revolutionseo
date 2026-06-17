@@ -17,7 +17,10 @@ export const Route = createFileRoute("/solucoes/google-maps")({
         content:
           "Categorização cirúrgica, geotagging, engenharia de reviews e postagens estratégicas para liderar o mapa.",
       },
+      { property: "og:url", content: "https://revolutionseo.com.br/solucoes/google-maps" },
+      { property: "og:type", content: "website" },
     ],
+    links: [{ rel: "canonical", href: "https://revolutionseo.com.br/solucoes/google-maps" }],
   }),
   component: Page,
 });
