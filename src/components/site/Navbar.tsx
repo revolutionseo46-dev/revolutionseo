@@ -4,11 +4,11 @@ import { Menu, X } from "lucide-react";
 import logo from "@/assets/logo-revolution.png";
 
 const links = [
-  { href: "#geo", label: "Futuro da Busca" },
-  { href: "#solucoes", label: "Soluções" },
-  { href: "#metodologia", label: "Metodologia" },
-  { href: "#resultados", label: "Resultados" },
-  { href: "#contato", label: "Contato" },
+  { href: "/#geo", label: "Futuro da Busca", type: "anchor" as const },
+  { href: "/solucoes", label: "Soluções", type: "route" as const },
+  { href: "/#metodologia", label: "Metodologia", type: "anchor" as const },
+  { href: "/#resultados", label: "Resultados", type: "anchor" as const },
+  { href: "/#contato", label: "Contato", type: "anchor" as const },
 ];
 
 export function Navbar() {
