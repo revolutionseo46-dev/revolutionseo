@@ -17,7 +17,10 @@ export const Route = createFileRoute("/solucoes/sites-estruturados")({
         content:
           "Core Web Vitals, estrutura semântica para GEO e UI/UX premium em cada linha de código.",
       },
+      { property: "og:url", content: "https://revolutionseo.com.br/solucoes/sites-estruturados" },
+      { property: "og:type", content: "website" },
     ],
+    links: [{ rel: "canonical", href: "https://revolutionseo.com.br/solucoes/sites-estruturados" }],
   }),
   component: Page,
 });

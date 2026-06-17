@@ -17,7 +17,10 @@ export const Route = createFileRoute("/solucoes/seo-ecommerce")({
         content:
           "Engenharia de SEO para lojas virtuais: produtos, categorias e crawl budget otimizados para ROI previsível.",
       },
+      { property: "og:url", content: "https://revolutionseo.com.br/solucoes/seo-ecommerce" },
+      { property: "og:type", content: "website" },
     ],
+    links: [{ rel: "canonical", href: "https://revolutionseo.com.br/solucoes/seo-ecommerce" }],
   }),
   component: Page,
 });
