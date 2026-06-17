@@ -8,6 +8,7 @@ import { Methodology } from "@/components/site/Methodology";
 import { Results } from "@/components/site/Results";
 import { ContactForm } from "@/components/site/ContactForm";
 import { Footer } from "@/components/site/Footer";
+import { WhatsAppFloat } from "@/components/site/WhatsAppFloat";
 import { Toaster } from "@/components/ui/sonner";
 
 export const Route = createFileRoute("/")({
@@ -34,6 +35,7 @@ function Index() {
       <Results />
       <ContactForm />
       <Footer />
+      <WhatsAppFloat />
       <Toaster theme="dark" position="top-center" />
     </main>
   );

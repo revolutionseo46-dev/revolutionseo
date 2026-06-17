@@ -2,7 +2,7 @@ import { TrendingUp, Trophy, Users } from "lucide-react";
 
 const stats = [
   { value: "200%", label: "Faturamento orgânico", icon: TrendingUp },
-  { value: "2 a 3 meses", label: "Top 1 no Google", icon: Trophy },
+  { value: "1 a 2 meses", label: "Top 1 no Google", icon: Trophy },
   { value: "10x", label: "Mais leads locais", icon: Users },
 ];
 

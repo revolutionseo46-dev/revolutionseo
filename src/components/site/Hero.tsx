@@ -40,9 +40,9 @@ export function Hero() {
         </div>
         <div className="mt-14 grid grid-cols-3 max-w-2xl mx-auto gap-4 text-sm">
           {[
-            ["+180%", "Faturamento orgânico"],
-            ["4 meses", "Top 1 no Google"],
-            ["3x", "Mais leads locais"],
+            ["200%", "Faturamento orgânico"],
+            ["1 a 2 meses", "Top 1 no Google"],
+            ["10x", "Mais leads locais"],
           ].map(([k, v]) => (
             <div key={k} className="glass rounded-2xl px-3 py-4">
               <div className="font-display text-2xl font-extrabold text-brand">{k}</div>
