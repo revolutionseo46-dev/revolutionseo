@@ -106,7 +106,6 @@ export function ContactForm() {
           </div>
           <button
             type="submit"
-            type="submit"
             disabled={loading}
             className="group mt-2 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-brand px-6 py-4 font-semibold text-white transition-all hover:brightness-110 hover:shadow-[0_0_40px_rgba(1,65,135,0.7)] disabled:opacity-60"
           >
