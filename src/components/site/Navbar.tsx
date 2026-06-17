@@ -6,9 +6,9 @@ import logo from "@/assets/logo-revolution.png";
 const links = [
   { href: "/#geo", label: "Futuro da Busca", type: "anchor" as const },
   { href: "/solucoes", label: "Soluções", type: "route" as const },
-  { href: "/#metodologia", label: "Metodologia", type: "anchor" as const },
-  { href: "/#resultados", label: "Resultados", type: "anchor" as const },
-  { href: "/#contato", label: "Contato", type: "anchor" as const },
+  { href: "/metodologia", label: "Metodologia", type: "route" as const },
+  { href: "/resultados", label: "Resultados", type: "route" as const },
+  { href: "/contato", label: "Contato", type: "route" as const },
 ];
 
 export function Navbar() {

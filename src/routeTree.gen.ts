@@ -10,6 +10,9 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as ResultadosRouteImport } from './routes/resultados'
+import { Route as MetodologiaRouteImport } from './routes/metodologia'
+import { Route as ContatoRouteImport } from './routes/contato'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as SolucoesIndexRouteImport } from './routes/solucoes.index'
 import { Route as SolucoesSitesEstruturadosRouteImport } from './routes/solucoes.sites-estruturados'
@@ -20,6 +23,21 @@ import { Route as SolucoesGoogleMapsRouteImport } from './routes/solucoes.google
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResultadosRoute = ResultadosRouteImport.update({
+  id: '/resultados',
+  path: '/resultados',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MetodologiaRoute = MetodologiaRouteImport.update({
+  id: '/metodologia',
+  path: '/metodologia',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContatoRoute = ContatoRouteImport.update({
+  id: '/contato',
+  path: '/contato',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -56,6 +74,9 @@ const SolucoesGoogleMapsRoute = SolucoesGoogleMapsRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/contato': typeof ContatoRoute
+  '/metodologia': typeof MetodologiaRoute
+  '/resultados': typeof ResultadosRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/solucoes/google-maps': typeof SolucoesGoogleMapsRoute
   '/solucoes/seo-ecommerce': typeof SolucoesSeoEcommerceRoute
@@ -65,6 +86,9 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/contato': typeof ContatoRoute
+  '/metodologia': typeof MetodologiaRoute
+  '/resultados': typeof ResultadosRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/solucoes/google-maps': typeof SolucoesGoogleMapsRoute
   '/solucoes/seo-ecommerce': typeof SolucoesSeoEcommerceRoute
@@ -75,6 +99,9 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/contato': typeof ContatoRoute
+  '/metodologia': typeof MetodologiaRoute
+  '/resultados': typeof ResultadosRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/solucoes/google-maps': typeof SolucoesGoogleMapsRoute
   '/solucoes/seo-ecommerce': typeof SolucoesSeoEcommerceRoute
@@ -86,6 +113,9 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/contato'
+    | '/metodologia'
+    | '/resultados'
     | '/sitemap.xml'
     | '/solucoes/google-maps'
     | '/solucoes/seo-ecommerce'
@@ -95,6 +125,9 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/contato'
+    | '/metodologia'
+    | '/resultados'
     | '/sitemap.xml'
     | '/solucoes/google-maps'
     | '/solucoes/seo-ecommerce'
@@ -104,6 +137,9 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/contato'
+    | '/metodologia'
+    | '/resultados'
     | '/sitemap.xml'
     | '/solucoes/google-maps'
     | '/solucoes/seo-ecommerce'
@@ -114,6 +150,9 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ContatoRoute: typeof ContatoRoute
+  MetodologiaRoute: typeof MetodologiaRoute
+  ResultadosRoute: typeof ResultadosRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SolucoesGoogleMapsRoute: typeof SolucoesGoogleMapsRoute
   SolucoesSeoEcommerceRoute: typeof SolucoesSeoEcommerceRoute
@@ -129,6 +168,27 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resultados': {
+      id: '/resultados'
+      path: '/resultados'
+      fullPath: '/resultados'
+      preLoaderRoute: typeof ResultadosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/metodologia': {
+      id: '/metodologia'
+      path: '/metodologia'
+      fullPath: '/metodologia'
+      preLoaderRoute: typeof MetodologiaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contato': {
+      id: '/contato'
+      path: '/contato'
+      fullPath: '/contato'
+      preLoaderRoute: typeof ContatoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -178,6 +238,9 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ContatoRoute: ContatoRoute,
+  MetodologiaRoute: MetodologiaRoute,
+  ResultadosRoute: ResultadosRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SolucoesGoogleMapsRoute: SolucoesGoogleMapsRoute,
   SolucoesSeoEcommerceRoute: SolucoesSeoEcommerceRoute,
