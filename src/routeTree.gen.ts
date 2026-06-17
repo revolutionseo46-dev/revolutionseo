@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ResultadosRouteImport } from './routes/resultados'
 import { Route as MetodologiaRouteImport } from './routes/metodologia'
+import { Route as FuturoDaBuscaRouteImport } from './routes/futuro-da-busca'
 import { Route as ContatoRouteImport } from './routes/contato'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as SolucoesIndexRouteImport } from './routes/solucoes.index'
@@ -33,6 +34,11 @@ const ResultadosRoute = ResultadosRouteImport.update({
 const MetodologiaRoute = MetodologiaRouteImport.update({
   id: '/metodologia',
   path: '/metodologia',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FuturoDaBuscaRoute = FuturoDaBuscaRouteImport.update({
+  id: '/futuro-da-busca',
+  path: '/futuro-da-busca',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContatoRoute = ContatoRouteImport.update({
@@ -75,6 +81,7 @@ const SolucoesGoogleMapsRoute = SolucoesGoogleMapsRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/contato': typeof ContatoRoute
+  '/futuro-da-busca': typeof FuturoDaBuscaRoute
   '/metodologia': typeof MetodologiaRoute
   '/resultados': typeof ResultadosRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -87,6 +94,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/contato': typeof ContatoRoute
+  '/futuro-da-busca': typeof FuturoDaBuscaRoute
   '/metodologia': typeof MetodologiaRoute
   '/resultados': typeof ResultadosRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -100,6 +108,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/contato': typeof ContatoRoute
+  '/futuro-da-busca': typeof FuturoDaBuscaRoute
   '/metodologia': typeof MetodologiaRoute
   '/resultados': typeof ResultadosRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -114,6 +123,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/contato'
+    | '/futuro-da-busca'
     | '/metodologia'
     | '/resultados'
     | '/sitemap.xml'
@@ -126,6 +136,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/contato'
+    | '/futuro-da-busca'
     | '/metodologia'
     | '/resultados'
     | '/sitemap.xml'
@@ -138,6 +149,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/contato'
+    | '/futuro-da-busca'
     | '/metodologia'
     | '/resultados'
     | '/sitemap.xml'
@@ -151,6 +163,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ContatoRoute: typeof ContatoRoute
+  FuturoDaBuscaRoute: typeof FuturoDaBuscaRoute
   MetodologiaRoute: typeof MetodologiaRoute
   ResultadosRoute: typeof ResultadosRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -182,6 +195,13 @@ declare module '@tanstack/react-router' {
       path: '/metodologia'
       fullPath: '/metodologia'
       preLoaderRoute: typeof MetodologiaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/futuro-da-busca': {
+      id: '/futuro-da-busca'
+      path: '/futuro-da-busca'
+      fullPath: '/futuro-da-busca'
+      preLoaderRoute: typeof FuturoDaBuscaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contato': {
@@ -239,6 +259,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ContatoRoute: ContatoRoute,
+  FuturoDaBuscaRoute: FuturoDaBuscaRoute,
   MetodologiaRoute: MetodologiaRoute,
   ResultadosRoute: ResultadosRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
