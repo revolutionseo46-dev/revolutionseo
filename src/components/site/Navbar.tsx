@@ -4,7 +4,7 @@ import { Menu, X } from "lucide-react";
 import logo from "@/assets/logo-revolution.png";
 
 const links = [
-  { href: "/#geo", label: "Futuro da Busca", type: "anchor" as const },
+  { href: "/futuro-da-busca", label: "Futuro da Busca", type: "route" as const },
   { href: "/solucoes", label: "Soluções", type: "route" as const },
   { href: "/metodologia", label: "Metodologia", type: "route" as const },
   { href: "/resultados", label: "Resultados", type: "route" as const },
