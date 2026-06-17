@@ -9,12 +9,18 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as SolucoesSitesEstruturadosRouteImport } from './routes/solucoes.sites-estruturados'
 import { Route as SolucoesSeoLocalRouteImport } from './routes/solucoes.seo-local'
 import { Route as SolucoesSeoEcommerceRouteImport } from './routes/solucoes.seo-ecommerce'
 import { Route as SolucoesGoogleMapsRouteImport } from './routes/solucoes.google-maps'
 
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -44,6 +50,7 @@ const SolucoesGoogleMapsRoute = SolucoesGoogleMapsRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/solucoes/google-maps': typeof SolucoesGoogleMapsRoute
   '/solucoes/seo-ecommerce': typeof SolucoesSeoEcommerceRoute
   '/solucoes/seo-local': typeof SolucoesSeoLocalRoute
@@ -51,6 +58,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/solucoes/google-maps': typeof SolucoesGoogleMapsRoute
   '/solucoes/seo-ecommerce': typeof SolucoesSeoEcommerceRoute
   '/solucoes/seo-local': typeof SolucoesSeoLocalRoute
@@ -59,6 +67,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/solucoes/google-maps': typeof SolucoesGoogleMapsRoute
   '/solucoes/seo-ecommerce': typeof SolucoesSeoEcommerceRoute
   '/solucoes/seo-local': typeof SolucoesSeoLocalRoute
@@ -68,6 +77,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/sitemap.xml'
     | '/solucoes/google-maps'
     | '/solucoes/seo-ecommerce'
     | '/solucoes/seo-local'
@@ -75,6 +85,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/sitemap.xml'
     | '/solucoes/google-maps'
     | '/solucoes/seo-ecommerce'
     | '/solucoes/seo-local'
@@ -82,6 +93,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/sitemap.xml'
     | '/solucoes/google-maps'
     | '/solucoes/seo-ecommerce'
     | '/solucoes/seo-local'
@@ -90,6 +102,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SolucoesGoogleMapsRoute: typeof SolucoesGoogleMapsRoute
   SolucoesSeoEcommerceRoute: typeof SolucoesSeoEcommerceRoute
   SolucoesSeoLocalRoute: typeof SolucoesSeoLocalRoute
@@ -98,6 +111,13 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -138,6 +158,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   SolucoesGoogleMapsRoute: SolucoesGoogleMapsRoute,
   SolucoesSeoEcommerceRoute: SolucoesSeoEcommerceRoute,
   SolucoesSeoLocalRoute: SolucoesSeoLocalRoute,
