@@ -73,6 +73,7 @@ export function ContactForm() {
               <label className="text-xs font-medium text-muted-foreground">Onde fica sua empresa?</label>
               <input name="city" className={inputCls + " mt-1.5"} placeholder="Cidade / Estado" />
             </div>
+            <div>
               <label className="text-xs font-medium text-muted-foreground">Faturamento anual</label>
               <select name="revenue" defaultValue="" className={inputCls + " mt-1.5 [&>option]:bg-background [&>option]:text-white"}>
                 <option value="" disabled>Selecione...</option>
