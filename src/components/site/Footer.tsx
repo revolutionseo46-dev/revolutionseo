@@ -26,10 +26,10 @@ export function Footer() {
             resposta das IAs generativas.
           </p>
           <div className="mt-5 flex items-center gap-3">
-            <a href="#" aria-label="Instagram" className="glass glass-hover inline-flex h-10 w-10 items-center justify-center rounded-xl">
+            <a href="https://instagram.com/revolution_seo" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="glass glass-hover inline-flex h-10 w-10 items-center justify-center rounded-xl">
               <Instagram className="h-4 w-4" />
             </a>
-            <a href="#" aria-label="TikTok" className="glass glass-hover inline-flex h-10 w-10 items-center justify-center rounded-xl">
+            <a href="https://www.tiktok.com/@revolution.seo" target="_blank" rel="noopener noreferrer" aria-label="TikTok" className="glass glass-hover inline-flex h-10 w-10 items-center justify-center rounded-xl">
               <TikTokIcon className="h-4 w-4" />
             </a>
           </div>
@@ -46,7 +46,7 @@ export function Footer() {
         <div>
           <h4 className="font-display font-bold text-sm mb-4">Contato</h4>
           <ul className="space-y-3 text-sm text-muted-foreground">
-            <li className="flex items-start gap-2"><Mail className="h-4 w-4 text-brand mt-0.5" /> contato@revolutionseo.com</li>
+            <li className="flex items-start gap-2"><Mail className="h-4 w-4 text-brand mt-0.5" /> contato@revolutionseo.com.br</li>
             <li className="flex items-start gap-2"><MapPin className="h-4 w-4 text-brand mt-0.5" /> São Paulo • Brasil</li>
           </ul>
         </div>
