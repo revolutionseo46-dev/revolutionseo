@@ -8,6 +8,8 @@ const schema = z.object({
   email: z.string().trim().email("E-mail inválido").max(255),
   whatsapp: z.string().trim().min(8, "WhatsApp inválido").max(20),
   company: z.string().trim().min(2, "Informe a empresa").max(120),
+  city: z.string().trim().min(2, "Informe a cidade/estado").max(120),
+  need: z.string().trim().min(5, "Conte qual a sua necessidade").max(600),
   revenue: z.string().min(1, "Selecione uma faixa"),
   channel: z.string().min(1, "Selecione um canal"),
 });
