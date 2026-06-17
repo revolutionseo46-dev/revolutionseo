@@ -6,9 +6,9 @@ import logo from "@/assets/logo-revolution.png";
 const links = [
   { href: "/#geo", label: "Futuro da Busca", type: "anchor" as const },
   { href: "/solucoes", label: "Soluções", type: "route" as const },
-  { href: "/#metodologia", label: "Metodologia", type: "anchor" as const },
-  { href: "/#resultados", label: "Resultados", type: "anchor" as const },
-  { href: "/#contato", label: "Contato", type: "anchor" as const },
+  { href: "/metodologia", label: "Metodologia", type: "route" as const },
+  { href: "/resultados", label: "Resultados", type: "route" as const },
+  { href: "/contato", label: "Contato", type: "route" as const },
 ];
 
 export function Navbar() {
@@ -37,12 +37,12 @@ export function Navbar() {
               ),
             )}
           </nav>
-          <a
-            href="#contato"
+          <Link
+            to="/contato"
             className="hidden md:inline-flex items-center rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-white transition-all hover:brightness-110 hover:shadow-[0_0_30px_rgba(1,65,135,0.6)]"
           >
             Análise gratuita
-          </a>
+          </Link>
           <button
             aria-label="Menu"
             className="md:hidden text-foreground"
@@ -65,9 +65,9 @@ export function Navbar() {
                   </a>
                 ),
               )}
-              <a href="#contato" onClick={() => setOpen(false)} className="mt-2 inline-flex items-center justify-center rounded-xl bg-brand px-4 py-2.5 font-semibold text-white">
+              <Link to="/contato" onClick={() => setOpen(false)} className="mt-2 inline-flex items-center justify-center rounded-xl bg-brand px-4 py-2.5 font-semibold text-white">
                 Análise gratuita
-              </a>
+              </Link>
             </nav>
           </div>
         )}

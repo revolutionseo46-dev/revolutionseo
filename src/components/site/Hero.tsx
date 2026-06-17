@@ -1,4 +1,5 @@
 import { ArrowRight, Sparkles } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 
 export function Hero() {
   return (
@@ -27,16 +28,16 @@ export function Hero() {
           Estratégia de SEO focada em ROI e faturamento previsível.
         </p>
         <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-          <a
-            href="#contato"
+          <Link
+            to="/contato"
             className="group inline-flex items-center gap-2 rounded-2xl bg-brand px-6 py-3.5 font-semibold text-white transition-all hover:brightness-110 hover:shadow-[0_0_40px_rgba(1,65,135,0.7)]"
           >
             Solicitar Análise Gratuita
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-          </a>
-          <a href="#metodologia" className="rounded-2xl glass glass-hover px-6 py-3.5 font-semibold">
+          </Link>
+          <Link to="/metodologia" className="rounded-2xl glass glass-hover px-6 py-3.5 font-semibold">
             Ver metodologia
-          </a>
+          </Link>
         </div>
         <div className="mt-14 grid grid-cols-3 max-w-2xl mx-auto gap-4 text-sm">
           {[

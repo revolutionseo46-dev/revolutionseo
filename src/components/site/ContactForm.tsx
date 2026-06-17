@@ -8,6 +8,8 @@ const schema = z.object({
   email: z.string().trim().email("E-mail inválido").max(255),
   whatsapp: z.string().trim().min(8, "WhatsApp inválido").max(20),
   company: z.string().trim().min(2, "Informe a empresa").max(120),
+  city: z.string().trim().min(2, "Informe a cidade/estado").max(120),
+  need: z.string().trim().min(5, "Conte qual a sua necessidade").max(600),
   revenue: z.string().min(1, "Selecione uma faixa"),
   channel: z.string().min(1, "Selecione um canal"),
 });
@@ -68,6 +70,10 @@ export function ContactForm() {
               <input name="company" className={inputCls + " mt-1.5"} placeholder="Nome da empresa" />
             </div>
             <div>
+              <label className="text-xs font-medium text-muted-foreground">Onde fica sua empresa?</label>
+              <input name="city" className={inputCls + " mt-1.5"} placeholder="Cidade / Estado" />
+            </div>
+            <div>
               <label className="text-xs font-medium text-muted-foreground">Faturamento anual</label>
               <select name="revenue" defaultValue="" className={inputCls + " mt-1.5 [&>option]:bg-background [&>option]:text-white"}>
                 <option value="" disabled>Selecione...</option>
@@ -88,6 +94,15 @@ export function ContactForm() {
                 <option>Google Meet</option>
               </select>
             </div>
+          </div>
+          <div>
+            <label className="text-xs font-medium text-muted-foreground">Qual a sua necessidade?</label>
+            <textarea
+              name="need"
+              rows={4}
+              className={inputCls + " mt-1.5 resize-none"}
+              placeholder="Conte rapidamente o seu objetivo (ex: aumentar leads locais, escalar e-commerce, criar site novo...)"
+            />
           </div>
           <button
             type="submit"
