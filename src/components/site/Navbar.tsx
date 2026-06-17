@@ -4,11 +4,11 @@ import { Menu, X } from "lucide-react";
 import logo from "@/assets/logo-revolution.png";
 
 const links = [
-  { href: "#geo", label: "Futuro da Busca" },
-  { href: "#solucoes", label: "Soluções" },
-  { href: "#metodologia", label: "Metodologia" },
-  { href: "#resultados", label: "Resultados" },
-  { href: "#contato", label: "Contato" },
+  { href: "/#geo", label: "Futuro da Busca", type: "anchor" as const },
+  { href: "/solucoes", label: "Soluções", type: "route" as const },
+  { href: "/#metodologia", label: "Metodologia", type: "anchor" as const },
+  { href: "/#resultados", label: "Resultados", type: "anchor" as const },
+  { href: "/#contato", label: "Contato", type: "anchor" as const },
 ];
 
 export function Navbar() {
@@ -25,9 +25,17 @@ export function Navbar() {
             </div>
           </Link>
           <nav className="hidden md:flex items-center gap-7 text-sm text-muted-foreground">
-            {links.map((l) => (
-              <a key={l.href} href={l.href} className="hover:text-foreground transition-colors">{l.label}</a>
-            ))}
+            {links.map((l) =>
+              l.type === "route" ? (
+                <Link key={l.href} to={l.href} className="hover:text-foreground transition-colors">
+                  {l.label}
+                </Link>
+              ) : (
+                <a key={l.href} href={l.href} className="hover:text-foreground transition-colors">
+                  {l.label}
+                </a>
+              ),
+            )}
           </nav>
           <a
             href="#contato"
@@ -46,11 +54,17 @@ export function Navbar() {
         {open && (
           <div className="glass mt-2 rounded-2xl p-4 md:hidden">
             <nav className="flex flex-col gap-3 text-sm">
-              {links.map((l) => (
-                <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="py-1 text-muted-foreground hover:text-foreground">
-                  {l.label}
-                </a>
-              ))}
+              {links.map((l) =>
+                l.type === "route" ? (
+                  <Link key={l.href} to={l.href} onClick={() => setOpen(false)} className="py-1 text-muted-foreground hover:text-foreground">
+                    {l.label}
+                  </Link>
+                ) : (
+                  <a key={l.href} href={l.href} onClick={() => setOpen(false)} className="py-1 text-muted-foreground hover:text-foreground">
+                    {l.label}
+                  </a>
+                ),
+              )}
               <a href="#contato" onClick={() => setOpen(false)} className="mt-2 inline-flex items-center justify-center rounded-xl bg-brand px-4 py-2.5 font-semibold text-white">
                 Análise gratuita
               </a>
