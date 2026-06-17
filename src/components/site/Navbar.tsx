@@ -37,12 +37,12 @@ export function Navbar() {
               ),
             )}
           </nav>
-          <a
-            href="#contato"
+          <Link
+            to="/contato"
             className="hidden md:inline-flex items-center rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-white transition-all hover:brightness-110 hover:shadow-[0_0_30px_rgba(1,65,135,0.6)]"
           >
             Análise gratuita
-          </a>
+          </Link>
           <button
             aria-label="Menu"
             className="md:hidden text-foreground"
