@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as SolucoesIndexRouteImport } from './routes/solucoes.index'
 import { Route as SolucoesSitesEstruturadosRouteImport } from './routes/solucoes.sites-estruturados'
 import { Route as SolucoesSeoLocalRouteImport } from './routes/solucoes.seo-local'
 import { Route as SolucoesSeoEcommerceRouteImport } from './routes/solucoes.seo-ecommerce'
@@ -24,6 +25,11 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SolucoesIndexRoute = SolucoesIndexRouteImport.update({
+  id: '/solucoes/',
+  path: '/solucoes/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SolucoesSitesEstruturadosRoute =
@@ -55,6 +61,7 @@ export interface FileRoutesByFullPath {
   '/solucoes/seo-ecommerce': typeof SolucoesSeoEcommerceRoute
   '/solucoes/seo-local': typeof SolucoesSeoLocalRoute
   '/solucoes/sites-estruturados': typeof SolucoesSitesEstruturadosRoute
+  '/solucoes/': typeof SolucoesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -63,6 +70,7 @@ export interface FileRoutesByTo {
   '/solucoes/seo-ecommerce': typeof SolucoesSeoEcommerceRoute
   '/solucoes/seo-local': typeof SolucoesSeoLocalRoute
   '/solucoes/sites-estruturados': typeof SolucoesSitesEstruturadosRoute
+  '/solucoes': typeof SolucoesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -72,6 +80,7 @@ export interface FileRoutesById {
   '/solucoes/seo-ecommerce': typeof SolucoesSeoEcommerceRoute
   '/solucoes/seo-local': typeof SolucoesSeoLocalRoute
   '/solucoes/sites-estruturados': typeof SolucoesSitesEstruturadosRoute
+  '/solucoes/': typeof SolucoesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -82,6 +91,7 @@ export interface FileRouteTypes {
     | '/solucoes/seo-ecommerce'
     | '/solucoes/seo-local'
     | '/solucoes/sites-estruturados'
+    | '/solucoes/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -90,6 +100,7 @@ export interface FileRouteTypes {
     | '/solucoes/seo-ecommerce'
     | '/solucoes/seo-local'
     | '/solucoes/sites-estruturados'
+    | '/solucoes'
   id:
     | '__root__'
     | '/'
@@ -98,6 +109,7 @@ export interface FileRouteTypes {
     | '/solucoes/seo-ecommerce'
     | '/solucoes/seo-local'
     | '/solucoes/sites-estruturados'
+    | '/solucoes/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -107,6 +119,7 @@ export interface RootRouteChildren {
   SolucoesSeoEcommerceRoute: typeof SolucoesSeoEcommerceRoute
   SolucoesSeoLocalRoute: typeof SolucoesSeoLocalRoute
   SolucoesSitesEstruturadosRoute: typeof SolucoesSitesEstruturadosRoute
+  SolucoesIndexRoute: typeof SolucoesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -123,6 +136,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/solucoes/': {
+      id: '/solucoes/'
+      path: '/solucoes'
+      fullPath: '/solucoes/'
+      preLoaderRoute: typeof SolucoesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/solucoes/sites-estruturados': {
@@ -163,17 +183,8 @@ const rootRouteChildren: RootRouteChildren = {
   SolucoesSeoEcommerceRoute: SolucoesSeoEcommerceRoute,
   SolucoesSeoLocalRoute: SolucoesSeoLocalRoute,
   SolucoesSitesEstruturadosRoute: SolucoesSitesEstruturadosRoute,
+  SolucoesIndexRoute: SolucoesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
