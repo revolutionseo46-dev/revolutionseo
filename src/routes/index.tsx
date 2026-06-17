@@ -18,7 +18,10 @@ export const Route = createFileRoute("/")({
       { name: "description", content: "Agência de SEO e GEO focada em ROI. Coloque sua empresa no topo do Google e na resposta das IAs (ChatGPT, Gemini, Claude)." },
       { property: "og:title", content: "Revolution SEO — A revolução do tráfego orgânico" },
       { property: "og:description", content: "Estratégia de SEO focada em ROI e faturamento previsível. SEO + GEO para Google e IAs generativas." },
+      { property: "og:url", content: "https://revolutionseo.com.br/" },
+      { property: "og:type", content: "website" },
     ],
+    links: [{ rel: "canonical", href: "https://revolutionseo.com.br/" }],
   }),
   component: Index,
 });
