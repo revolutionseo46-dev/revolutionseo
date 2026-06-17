@@ -38,10 +38,11 @@ export function Footer() {
         <div>
           <h4 className="font-display font-bold text-sm mb-4">Navegação</h4>
           <ul className="space-y-2 text-sm text-muted-foreground">
-            <li><a href="#geo" className="hover:text-brand transition-colors">Futuro da Busca</a></li>
-            <li><a href="#solucoes" className="hover:text-brand transition-colors">Soluções</a></li>
-            <li><a href="#metodologia" className="hover:text-brand transition-colors">Metodologia</a></li>
-            <li><a href="#resultados" className="hover:text-brand transition-colors">Resultados</a></li>
+            <li><a href="/#geo" className="hover:text-brand transition-colors">Futuro da Busca</a></li>
+            <li><Link to="/solucoes" className="hover:text-brand transition-colors">Soluções</Link></li>
+            <li><Link to="/metodologia" className="hover:text-brand transition-colors">Metodologia</Link></li>
+            <li><Link to="/resultados" className="hover:text-brand transition-colors">Resultados</Link></li>
+            <li><Link to="/contato" className="hover:text-brand transition-colors">Contato</Link></li>
           </ul>
         </div>
         <div>
