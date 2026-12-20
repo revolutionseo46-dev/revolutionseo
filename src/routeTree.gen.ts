@@ -9,36 +9,21 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as ResultadosRouteImport } from './routes/resultados'
-import { Route as MetodologiaRouteImport } from './routes/metodologia'
-import { Route as FuturoDaBuscaRouteImport } from './routes/futuro-da-busca'
-import { Route as ContatoRouteImport } from './routes/contato'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ContatoRouteImport } from './routes/contato'
+import { Route as FuturoDaBuscaRouteImport } from './routes/futuro-da-busca'
+import { Route as MetodologiaRouteImport } from './routes/metodologia'
+import { Route as ResultadosRouteImport } from './routes/resultados'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SolucoesIndexRouteImport } from './routes/solucoes.index'
-import { Route as SolucoesSitesEstruturadosRouteImport } from './routes/solucoes.sites-estruturados'
-import { Route as SolucoesSeoLocalRouteImport } from './routes/solucoes.seo-local'
-import { Route as SolucoesSeoEcommerceRouteImport } from './routes/solucoes.seo-ecommerce'
 import { Route as SolucoesGoogleMapsRouteImport } from './routes/solucoes.google-maps'
+import { Route as SolucoesSeoEcommerceRouteImport } from './routes/solucoes.seo-ecommerce'
+import { Route as SolucoesSeoLocalRouteImport } from './routes/solucoes.seo-local'
+import { Route as SolucoesSitesEstruturadosRouteImport } from './routes/solucoes.sites-estruturados'
 
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ResultadosRoute = ResultadosRouteImport.update({
-  id: '/resultados',
-  path: '/resultados',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MetodologiaRoute = MetodologiaRouteImport.update({
-  id: '/metodologia',
-  path: '/metodologia',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FuturoDaBuscaRoute = FuturoDaBuscaRouteImport.update({
-  id: '/futuro-da-busca',
-  path: '/futuro-da-busca',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContatoRoute = ContatoRouteImport.update({
@@ -46,14 +31,44 @@ const ContatoRoute = ContatoRouteImport.update({
   path: '/contato',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const FuturoDaBuscaRoute = FuturoDaBuscaRouteImport.update({
+  id: '/futuro-da-busca',
+  path: '/futuro-da-busca',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MetodologiaRoute = MetodologiaRouteImport.update({
+  id: '/metodologia',
+  path: '/metodologia',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResultadosRoute = ResultadosRouteImport.update({
+  id: '/resultados',
+  path: '/resultados',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SolucoesIndexRoute = SolucoesIndexRouteImport.update({
   id: '/solucoes/',
   path: '/solucoes/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SolucoesGoogleMapsRoute = SolucoesGoogleMapsRouteImport.update({
+  id: '/solucoes/google-maps',
+  path: '/solucoes/google-maps',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SolucoesSeoEcommerceRoute = SolucoesSeoEcommerceRouteImport.update({
+  id: '/solucoes/seo-ecommerce',
+  path: '/solucoes/seo-ecommerce',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SolucoesSeoLocalRoute = SolucoesSeoLocalRouteImport.update({
+  id: '/solucoes/seo-local',
+  path: '/solucoes/seo-local',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SolucoesSitesEstruturadosRoute =
@@ -62,21 +77,6 @@ const SolucoesSitesEstruturadosRoute =
     path: '/solucoes/sites-estruturados',
     getParentRoute: () => rootRouteImport,
   } as any)
-const SolucoesSeoLocalRoute = SolucoesSeoLocalRouteImport.update({
-  id: '/solucoes/seo-local',
-  path: '/solucoes/seo-local',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SolucoesSeoEcommerceRoute = SolucoesSeoEcommerceRouteImport.update({
-  id: '/solucoes/seo-ecommerce',
-  path: '/solucoes/seo-ecommerce',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SolucoesGoogleMapsRoute = SolucoesGoogleMapsRouteImport.update({
-  id: '/solucoes/google-maps',
-  path: '/solucoes/google-maps',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -176,32 +176,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/resultados': {
-      id: '/resultados'
-      path: '/resultados'
-      fullPath: '/resultados'
-      preLoaderRoute: typeof ResultadosRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/metodologia': {
-      id: '/metodologia'
-      path: '/metodologia'
-      fullPath: '/metodologia'
-      preLoaderRoute: typeof MetodologiaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/futuro-da-busca': {
-      id: '/futuro-da-busca'
-      path: '/futuro-da-busca'
-      fullPath: '/futuro-da-busca'
-      preLoaderRoute: typeof FuturoDaBuscaRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contato': {
@@ -211,11 +190,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContatoRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/futuro-da-busca': {
+      id: '/futuro-da-busca'
+      path: '/futuro-da-busca'
+      fullPath: '/futuro-da-busca'
+      preLoaderRoute: typeof FuturoDaBuscaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/metodologia': {
+      id: '/metodologia'
+      path: '/metodologia'
+      fullPath: '/metodologia'
+      preLoaderRoute: typeof MetodologiaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resultados': {
+      id: '/resultados'
+      path: '/resultados'
+      fullPath: '/resultados'
+      preLoaderRoute: typeof ResultadosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/solucoes/': {
@@ -225,18 +225,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SolucoesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/solucoes/sites-estruturados': {
-      id: '/solucoes/sites-estruturados'
-      path: '/solucoes/sites-estruturados'
-      fullPath: '/solucoes/sites-estruturados'
-      preLoaderRoute: typeof SolucoesSitesEstruturadosRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/solucoes/seo-local': {
-      id: '/solucoes/seo-local'
-      path: '/solucoes/seo-local'
-      fullPath: '/solucoes/seo-local'
-      preLoaderRoute: typeof SolucoesSeoLocalRouteImport
+    '/solucoes/google-maps': {
+      id: '/solucoes/google-maps'
+      path: '/solucoes/google-maps'
+      fullPath: '/solucoes/google-maps'
+      preLoaderRoute: typeof SolucoesGoogleMapsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/solucoes/seo-ecommerce': {
@@ -246,11 +239,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SolucoesSeoEcommerceRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/solucoes/google-maps': {
-      id: '/solucoes/google-maps'
-      path: '/solucoes/google-maps'
-      fullPath: '/solucoes/google-maps'
-      preLoaderRoute: typeof SolucoesGoogleMapsRouteImport
+    '/solucoes/seo-local': {
+      id: '/solucoes/seo-local'
+      path: '/solucoes/seo-local'
+      fullPath: '/solucoes/seo-local'
+      preLoaderRoute: typeof SolucoesSeoLocalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/solucoes/sites-estruturados': {
+      id: '/solucoes/sites-estruturados'
+      path: '/solucoes/sites-estruturados'
+      fullPath: '/solucoes/sites-estruturados'
+      preLoaderRoute: typeof SolucoesSitesEstruturadosRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -272,3 +272,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
